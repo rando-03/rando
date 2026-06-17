@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BeritaNuansa - Portal Berita Interaktif</title>
+
+    <style>
+        /* =================================================
+   1. RESET CSS
+   ================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #b1c1d8;
+            color: #847c7c;
+            min-height: 100vh;
+
+            /* =============================================
+       CSS GRID (STRUKTUR MAKRO / HOLY GRAIL LAYOUT)
+       ============================================= */
+            display: grid;
+
+            grid-template-columns: 260px 1fr;
+            grid-template-rows: auto 1fr auto;
+
+            grid-template-areas:
+                "header header"
+                "sidebar content"
+                "footer footer";
+        }
+
+
+        /* =================================================
+   2. PENEMPATAN AREA GRID
+   ================================================= */
+
+        .main-header {
+            grid-area: header;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+        }
+
+        .content-area {
+            grid-area: content;
+        }
+
+        .main-footer {
+            grid-area: footer;
+        }
+
+
+        /* =================================================
+   3. HEADER + NAVBAR
+   (FLEXBOX KOMPONEN 1)
+   ================================================= */
+
+        .main-header {
+            background: #1a252f;
+            color: white;
+            padding: 15px 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+
+        /* FLEXBOX NAVIGASI */
+
+        .navbar {
+            display: flex;
+            gap: 25px;
+        }
+
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+
+        .navbar a:hover {
+            color: #3498db;
+        }
+
+
+        /* =================================================
+   4. SIDEBAR
+   ================================================= */
+
+        .sidebar {
+
+            background: white;
+
+            padding: 25px;
+
+            border-right: 1px solid #ddd;
+        }
+
+
+        .sidebar h3 {
+
+            color: #2c3e50;
+
+            margin-bottom: 15px;
+
+            border-bottom: 2px solid #3498db;
+
+            padding-bottom: 8px;
+        }
+
+
+        /* Menu kategori */
+
+        .sidebar ul {
+
+            list-style: none;
+
+            margin-bottom: 30px;
+        }
+
+
+        .sidebar li {
+
+            margin: 14px 0;
+        }
+
+
+        .sidebar ul a {
+
+            text-decoration: none;
+
+            color: #555;
+
+            transition: .3s;
+        }
+
+
+        .sidebar ul a:hover {
+
+            color: #3498db;
+
+            margin-left: 5px;
+        }
+
+
+        /* =================================================
+   5. FORM PENCARIAN
+   (FLEXBOX KOMPONEN 2)
+   ================================================= */
+
+        .search-form {
+
+            display: flex;
+
+            gap: 5px;
+        }
+
+
+        .search-form input {
+
+            flex: 1;
+
+            padding: 10px;
+
+            border: 1px solid #bbb;
+
+            border-radius: 5px;
+
+            outline: none;
+        }
+
+
+        .search-form button {
+
+            background: #3498db;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 15px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+
+        .search-form button:hover {
+
+            background: #1b78b5;
+        }
+
+
+        /* =================================================
+   6. AREA KONTEN UTAMA
+   ================================================= */
+
+        .content-area {
+
+            padding: 25px;
+        }
+
+
+        .section-title {
+
+            color: #2c3e50;
+
+            border-bottom: 3px solid #3498db;
+
+            display: inline-block;
+
+            padding-bottom: 5px;
+
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================
+   FLEXBOX CARD BERITA
+========================================== */
+
+        .card-container {
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+
+        }
+
+
+        .card {
+
+            background: white;
+            flex: 1 1 calc(33.333% - 20px);
+            min-width: 260px;
+
+            border-radius: 10px;
+            overflow: hidden;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+
+            transition: .3s;
+
+            display: flex;
+            flex-direction: column;
+
+        }
+
+
+        .card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+
+        }
+
+
+        .card img {
+
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+
+        }
+
+
+        .card-body {
+
+            padding: 15px;
+
+            display: flex;
+            flex-direction: column;
+
+            height: 100%;
+
+        }
+
+
+        .card-body p {
+
+            margin: 12px 0;
+            color: #666;
+            line-height: 1.5;
+
+        }
+
+
+        .btn-read {
+
+            margin-top: auto;
+
+            background: #2c3e50;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 15px;
+
+            border-radius: 5px;
+
+            transition: .3s;
+
+            display: inline-block;
+
+        }
+
+
+        .btn-read:hover {
+
+            background: #3498db;
+
+        }
+
+
+        /* ==========================================
+   TRENDING
+========================================== */
+
+        .trending {
+
+            margin-top: 40px;
+
+        }
+
+
+        .trending-box {
+
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+        }
+
+
+        .trend-item {
+
+            background: white;
+
+            padding: 15px;
+
+            border-left: 5px solid #3498db;
+
+            box-shadow: 0 3px 6px rgba(0, 0, 0, .1);
+
+        }
+
+        /* ======================================
+   INFO KATEGORI DAN TAG
+====================================== */
+
+        .info-box {
+
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+            margin-bottom: 40px;
+
+        }
+
+
+        .info-box h3 {
+
+            color: #2c3e50;
+            margin-bottom: 10px;
+
+        }
+
+
+        .info-box p {
+
+            line-height: 1.6;
+            color: #555;
+
+        }
+
+
+        /* FLEXBOX TAG */
+
+        .tag-box {
+
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+
+        }
+
+
+        .tag-box span {
+
+            background: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+
+        }
+
+
+
+        /* ======================================
+   HALAMAN ARTIKEL LENGKAP
+====================================== */
+
+
+        .article-page {
+
+            background: white;
+            margin-top: 40px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+
+        }
+
+
+        .article-page h1 {
+
+            color: #2c3e50;
+            margin-bottom: 15px;
+
+        }
+
+
+        .article-page img {
+
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+
+        }
+
+
+        .article-page p {
+
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #555;
+
+        }
+
+        /* =================================================
+   PROFIL PENULIS
+   FLEXBOX KOMPONEN TAMBAHAN
+================================================== */
+
+        .author-section {
+            margin-top: 50px;
+        }
+
+
+        .author-card {
+
+            display: flex;
+            gap: 20px;
+
+            background: white;
+            padding: 20px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+        }
+
+
+        .author-card img {
+
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+        }
+
+
+        .author-info {
+            flex: 1;
+        }
+
+
+        .author-info h3 {
+
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+
+        .author-info p {
+
+            color: #555;
+            line-height: 1.7;
+        }
+
+
+        /* FLEXBOX LINK SOSIAL */
+
+        .social-links {
+
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 15px;
+        }
+
+
+        .social-links a {
+
+            text-decoration: none;
+
+            background: #3498db;
+
+            color: white;
+
+            padding: 8px 15px;
+
+            border-radius: 5px;
+
+            transition: .3s;
+        }
+
+
+        .social-links a:hover {
+
+            background: #2c3e50;
+        }
+
+
+        /* =================================================
+   STATISTIK
+   FLEXBOX
+================================================== */
+
+        .stats-section {
+
+            margin-top: 40px;
+        }
+
+
+        .stats-container {
+
+            display: flex;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .stat-box {
+
+            flex: 1;
+
+            min-width: 180px;
+
+            background: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+
+            transition: .3s;
+        }
+
+
+        .stat-box:hover {
+
+            transform: translateY(-5px);
+        }
+
+
+        .stat-box h3 {
+
+            color: #3498db;
+
+            font-size: 28px;
+        }
+
+
+        /* =================================================
+   KONTAK
+================================================== */
+
+        .contact-section {
+
+            margin-top: 40px;
+        }
+
+
+        .contact-box {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+
+            line-height: 2;
+        }
+
+
+        /* =================================================
+   FOOTER
+================================================== */
+
+        .main-footer {
+
+            background: #1a252f;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+
+        /* =================================================
+   RESPONSIVE TABLET
+================================================== */
+
+        @media (max-width:1024px) {
+
+            .card {
+
+                flex: 1 1 calc(50% - 20px);
+
+            }
+
+        }
+
+
+        /* =================================================
+   RESPONSIVE MOBILE
+================================================== */
+
+        @media (max-width:768px) {
+
+
+            body {
+
+                grid-template-columns: 1fr;
+
+                grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "content"
+                    "footer";
+
+            }
+
+
+            /* Header menjadi vertikal */
+
+            .main-header {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                text-align: center;
+
+            }
+
+
+            .navbar {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+            }
+
+
+            /* Card menjadi satu kolom */
+
+            .card {
+
+                flex: 1 1 100%;
+
+            }
+
+
+            /* Profil penulis vertikal */
+
+            .author-card {
+
+                flex-direction: column;
+
+                text-align: center;
+
+            }
+
+
+            /* Tombol sosial rata tengah */
+
+            .social-links {
+
+                justify-content: center;
+
+            }
+
+
+        }
+
+        .sidebar ul a {
+
+            text-decoration: none;
+
+            color: #555;
+
+            transition: .3s;
+
+            display: inline-block;
+
+        }
+
+
+        .sidebar ul a:hover {
+
+            color: #3498db;
+
+            transform: translateX(5px);
+
+        }
+
+        .card img {
+
+            transition: .5s;
+
+        }
+
+
+        .card:hover img {
+
+            transform: scale(1.05);
+
+        }
+
+        .main-header {
+
+            background: #1a252f;
+
+            color: white;
+
+            padding: 15px 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .25);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+        }
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+        .card,
+        .info-box,
+        .article-page,
+        .author-card,
+        .stat-box,
+        .contact-box {
+
+            animation: fadeUp .7s ease;
+
+        }
+
+        section {
+
+            margin-bottom: 50px;
+
+        }
+
+        ::-webkit-scrollbar {
+
+            width: 10px;
+
+        }
+
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #3498db;
+
+            border-radius: 10px;
+
+        }
+
+
+        ::-webkit-scrollbar-track {
+
+            background: #ddd;
+
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .article-page img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+     HEADER WEBSITE
+================================================== -->
+
+    <header class="main-header">
+
+
+        <div class="logo">
+
+            BeritaAktual
+
+        </div>
+
+
+        <!-- FLEXBOX NAVBAR -->
+
+        <nav class="navbar">
+
+            <a href="#home">
+                Home
+            </a>
+
+
+            <a href="#nasional">
+                Nasional
+            </a>
+
+
+            <a href="#teknologi">
+                Teknologi
+            </a>
+
+
+            <a href="#olahraga">
+                Olahraga
+            </a>
+
+
+            <a href="#profil-penulis">
+                Profil Penulis
+            </a>
+
+
+        </nav>
+
+
+    </header>
+
+
+
+    <!-- =================================================
+     SIDEBAR KATEGORI
+================================================== -->
+
+    <aside class="sidebar">
+
+
+        <h3>
+            Kategori Populer
+        </h3>
+
+
+        <ul>
+
+            <li>
+                <a href="#teknologi">
+                    #GadgetTerbaru
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#olahraga">
+                    #LigaEropa
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#wisata">
+                    #WisataIndonesia
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#nasional">
+                    #BeritaTerkini
+                </a>
+            </li>
+
+
+        </ul>
+
+
+        <!-- FORM PENCARIAN TANPA JAVASCRIPT -->
+
+        <form class="search-form" action="https://www.google.com/search" method="GET">
+
+
+            <input type="text" name="q" placeholder="Cari berita...">
+
+
+            <button type="submit">
+                Cari
+            </button>
+
+
+        </form>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+     MAIN CONTENT DIMULAI
+================================================== -->
+
+    <main class="content-area"><!-- =================================================
+     CSS FLEXBOX KOMPONEN 3:
+     CARD BERITA INTERAKTIF
+================================================== -->
+
+        <section id="home">
+
+            <h2 class="section-title">
+                Berita Utama Hari Ini
+            </h2>
+
+
+            <!-- CONTAINER CARD MENGGUNAKAN FLEXBOX -->
+
+            <div class="card-container">
+
+                <!-- CARD 1 -->
+                <article class="card">
+
+                    <img src="image/Ai pw.png">
+
+                    <div class="card-body">
+
+                        <h3>
+                            AI Semakin Mengubah Dunia Teknologi
+                        </h3>
+
+                        <p>
+                            Kemajuan kecerdasan buatan semakin pesat dan akan membawa dampak besar dalam berbagai aspek kehidupan modern.
+                        </p>
+
+                        <a href="#detail-ai" class="btn-read">
+                            Baca Selengkapnya
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- CARD 2 -->
+                <article class="card">
+
+                    <img src="image/Timnas-Indonesia-min-scaled.jpeg">
+
+                    <div class="card-body">
+
+                        <h3>
+                            Tim Nasional Raih Kemenangan Penting
+                        </h3>
+
+                        <p>
+                            Penampilan gemilang para pemain membawa kemenangan yang membanggakan dan harapan baru bagi para
+                            pendukung.
+                        </p>
+
+                        <a href="#detail-olahraga" class="btn-read">
+                            Baca Selengkapnya
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- CARD 3 -->
+                <article class="card">
+
+                    <img src="image/wisata alam indonesia.jpg">
+
+                    <div class="card-body">
+
+                        <h3>
+                            Destinasi Wisata Indonesia Semakin Mendunia
+                        </h3>
+
+                        <p>
+                            Keindahan alam membuat destinasi wisata di Indonesia semakin diminati wisatawan lokal maupun mancanegara.
+                        </p>
+
+                        <a href="#detail-wisata" class="btn-read">
+                            Baca Selengkapnya
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- CARD 4 -->
+                <article class="card">
+
+                    <img src="image/ekonomi-digital-indonesia.webp">
+
+                    <div class="card-body">
+
+                        <h3>
+                            Ekonomi Digital Indonesia Semakin Berkembang
+                        </h3>
+
+                        <p>
+                            Perkembangan teknologi dan internet mendorong pertumbuhan ekonomi digital yang memberikan banyak peluang bagi pelaku usaha dan masyarakat.
+                        </p>
+
+                        <a href="#nasional" class="btn-read">
+                            Lihat Kategori
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- CARD 5 -->
+                <article class="card">
+
+                    <img src="image/pendidikan berbasis teknologi.jpg">
+
+                    <div class="card-body">
+
+                        <h3>
+                            Pemanfaatan Teknologi dalam Dunia Pendidikan
+                        </h3>
+
+                        <p>
+                            Sekolah mulai menerapkan teknologi digital untuk mendukung proses belajar mengajar yang lebih efektif, interaktif, dan modern.
+                        </p>
+
+                        <a href="#teknologi" class="btn-read">
+                            Lihat Kategori
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- CARD 6 -->
+                <article class="card">
+
+                    <img src="image/pentingnya-menjaga-kebersihan-lingkungan.jpg">
+
+                    <div class="card-body">
+
+                        <h3>
+                            Aksi Peduli Lingkungan Terus Digalakkan
+                        </h3>
+
+                        <p>
+                            Masyarakat bersama generasi muda aktif melakukan kegiatan menjaga kebersihan dan kelestarian lingkungan demi masa depan yang lebih baik.
+                        </p>
+
+                        <a href="#wisata" class="btn-read">
+                            Lihat Kategori
+                        </a>
+
+                    </div>
+                </article>
+
+            </div>
+
+            </article>
+
+
+            </div>
+
+
+            <!-- BAGIAN TRENDING -->
+
+            <section class="trending">
+
+                <h2 class="section-title">
+                    🔥 Berita Trending
+                </h2>
+
+
+                <div class="trending-box">
+
+                    <div class="trend-item">
+                        📌 AI menjadi teknologi paling dibicarakan tahun 2026
+                    </div>
+
+                    <div class="trend-item">
+                        ⚽ Tim nasional berhasil menembus babak final
+                    </div>
+
+                    <div class="trend-item">
+                        🏝️ Destinasi wisata Indonesia menarik wisatawan dunia
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </section><!-- =================================================
+     KATEGORI NASIONAL
+================================================== -->
+
+        <section id="nasional">
+
+            <h2 class="section-title">
+                Berita Nasional
+            </h2>
+
+            <div class="info-box">
+
+                <h3>
+                    Perkembangan Indonesia Terkini
+                </h3>
+
+                <p>
+                    Berita nasional berisi berbagai informasi mengenai pemerintahan, ekonomi,
+                    pendidikan, sosial masyarakat, serta berbagai perkembangan penting yang terjadi di Indonesia.
+                </p>
+
+                <div class="tag-box">
+
+                    <span>#Indonesia</span>
+                    <span>#Ekonomi</span>
+                    <span>#Pendidikan</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+     KATEGORI TEKNOLOGI
+================================================== -->
+
+        <section id="teknologi">
+
+            <h2 class="section-title">
+                Teknologi
+            </h2>
+
+
+            <div class="info-box">
+
+                <h3>
+                    Dunia Digital Masa Depan
+                </h3>
+
+                <p>
+                    Teknologi berkembang sangat cepat mulai dari Artificial Intelligence,
+                    robotika, Internet of Things, hingga sistem otomatisasi yang membantu kehidupan manusia.
+                </p>
+
+                <div class="tag-box">
+
+                    <span>#AI</span>
+                    <span>#Robot</span>
+                    <span>#Digital</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+     KATEGORI OLAHRAGA
+================================================== -->
+
+        <section id="olahraga">
+
+
+            <h2 class="section-title">
+                Olahraga
+            </h2>
+
+
+            <div class="info-box">
+
+                <h3>
+                    Prestasi Atlet Indonesia
+                </h3>
+
+                <p>
+                    Berbagai cabang olahraga terus mengalami perkembangan melalui latihan,
+                    teknologi olahraga, dan dukungan masyarakat terhadap para atlet.
+                </p>
+
+
+                <div class="tag-box">
+
+                    <span>#SepakBola</span>
+                    <span>#Atlet</span>
+                    <span>#Kompetisi</span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+     KATEGORI WISATA
+================================================== -->
+
+        <section id="wisata">
+
+
+            <h2 class="section-title">
+                Wisata Alam
+            </h2>
+
+
+            <div class="info-box">
+
+                <h3>
+                    Keindahan Alam Nusantara
+                </h3>
+
+                <p>
+                    Indonesia memiliki banyak tempat wisata indah mulai dari pantai,
+                    gunung, hutan, dan berbagai destinasi alam yang menarik wisatawan dunia.
+                </p>
+
+
+                <div class="tag-box">
+
+                    <span>#Pantai</span>
+                    <span>#Gunung</span>
+                    <span>#Alam</span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+     ARTIKEL LENGKAP AI
+================================================== -->
+
+        <section id="detail-ai" class="article-page">
+
+            <h1>
+                AI Semakin Mengubah Dunia Teknologi
+            </h1>
+
+            <img src="https://picsum.photos/1000/500?random=10">
+
+
+            <p>
+                Artificial Intelligence atau AI menjadi teknologi yang berkembang sangat pesat.
+                AI membantu manusia dalam pendidikan, kesehatan, bisnis, industri,
+                hingga berbagai layanan digital modern.
+            </p>
+
+
+            <p>
+                Pada tahun 2026, AI menjadi salah satu inovasi terbesar yang mampu
+                meningkatkan produktivitas dan mempercepat pekerjaan manusia.
+            </p>
+
+
+            <a href="#home" class="btn-read">
+                ← Kembali ke Beranda
+            </a>
+
+
+        </section>
+
+
+
+
+        <!-- =================================================
+     ARTIKEL LENGKAP OLAHRAGA
+================================================== -->
+
+
+        <section id="detail-olahraga" class="article-page">
+
+
+            <h1>
+                Tim Nasional Raih Kemenangan Penting
+            </h1>
+
+
+            <img src="https://picsum.photos/1000/500?random=20">
+
+
+            <p>
+                Tim nasional berhasil meraih kemenangan setelah pertandingan yang berlangsung sengit.
+                Strategi pelatih dan kerja sama antar pemain menjadi kunci keberhasilan tim.
+            </p>
+
+
+            <p>
+                Kemenangan ini memberikan harapan besar bagi para pendukung untuk menghadapi
+                kompetisi berikutnya dengan rasa percaya diri yang lebih tinggi.
+            </p>
+
+
+            <a href="#home" class="btn-read">
+                ← Kembali ke Beranda
+            </a>
+
+
+        </section>
+
+
+
+
+        <!-- =================================================
+     ARTIKEL LENGKAP WISATA
+================================================== -->
+
+
+        <section id="detail-wisata" class="article-page">
+
+
+            <h1>
+                Destinasi Wisata Indonesia Semakin Mendunia
+            </h1>
+
+
+            <img src="https://picsum.photos/1000/500?random=30">
+
+
+            <p>
+                Indonesia memiliki kekayaan alam yang luar biasa seperti pantai,
+                pegunungan, dan hutan tropis yang menarik perhatian wisatawan lokal maupun internasional.
+            </p>
+
+
+            <p>
+                Dengan menjaga kebersihan dan kelestarian lingkungan,
+                keindahan alam Indonesia dapat terus dinikmati oleh generasi berikutnya.
+            </p>
+
+
+            <a href="#home" class="btn-read">
+                ← Kembali ke Beranda
+            </a>
+
+
+        </section><!-- =================================================
+     PROFIL PENULIS
+================================================== -->
+
+        <section id="profil-penulis" class="author-section">
+
+            <h2 class="section-title">
+                Profil Penulis
+            </h2>
+
+
+            <div class="author-card">
+
+                <img src="image/img/Screenshot 2025-10-06 140557.png" alt="Penulis">
+
+
+                <div class="author-info">
+
+                    <h3>
+                        Admin BeritaAktual
+                    </h3>
+                    
+                    <p>
+                        <strong>Nama : Anantha Ferando Mardeni Ratu Dira <br> <br></strong>
+                        Penulis yang berfokus pada penyajian berita terkini dan terpercaya di bidang teknologi, nasional, olahraga, dan wisata. Berkomitmen menghadirkan informasi yang akurat, informatif, serta mudah dipahami oleh pembaca.
+                    </p>
+
+
+                    <div class="social-links">
+
+                        <a href="https://www.instagram.com/randoo_03?igsh=cDU3djkzb2Y5em93">
+                            Instagram
+                        </a>
+
+
+                        <a href="https://www.facebook.com/share/1JKa7XunSw/">
+                            Facebook
+                        </a>
+
+
+
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+     STATISTIK PORTAL BERITA
+================================================== -->
+
+        <div class="stats-container">
+
+            <!-- Statistik Artikel -->
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Artikel Terbit</p>
+            </div>
+
+
+            <!-- Statistik Pengunjung Otomatis -->
+            <div class="stat-box">
+
+                <h3>
+
+                    <a href="https://www.hitwebcounter.com/" target="_blank" rel="noopener">
+
+                        <img src="https://www.hitwebcounter.com/counter/counter.php?page=21503989&amp;style=0006&amp;nbdigits=5&amp;type=ip"
+                            alt="https://www.hitwebcounter.com/" decoding="async"
+                            style="border:0;max-width:100%;height:auto;" />
+
+
+                    </a>
+
+                </h3>
+
+                <p>
+                    Total Pengunjung Website
+                </p>
+
+            </div>
+
+
+            <!-- Statistik Kategori -->
+            <div class="stat-box">
+                <h3>4</h3>
+                <p>Kategori Berita</p>
+            </div>
+
+
+        </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+     KONTAK
+================================================== -->
+
+        <section class="contact-section">
+
+
+            <h2 class="section-title">
+                Hubungi Kami
+            </h2>
+
+
+            <div class="contact-box">
+
+                <p>
+                    📍 Alamat: Indonesia
+                </p>
+
+
+                <p>
+                    📞 Telepon: +62 851-9454-8525
+                </p>
+
+
+                <p>
+                    ✉ Email: randoratudira@gmail.com
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =================================================
+     FOOTER WEBSITE
+================================================== -->
+
+    <footer class="main-footer">
+
+
+        <p>
+            © 2026 BeritaNuansa | Portal Berita Interaktif
+        </p>
+
+
+        <p>
+            Dibuat menggunakan HTML, CSS Grid, dan Flexbox tanpa Framework CSS.
+        </p>
+
+
+    </footer>
+</body>
+
+</html>
